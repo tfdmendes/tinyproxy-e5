@@ -138,7 +138,6 @@ int write_message (int fd, const char *fmt, ...)
  * termination), 0 if the socket was closed, and -1 on all other errors.
  */
 #define SEGMENT_LEN (512)
-#define MAXIMUM_BUFFER_LENGTH (128 * 1024)
 ssize_t readline (int fd, char **whole_buffer)
 {
         ssize_t whole_buffer_len;
@@ -176,15 +175,6 @@ ssize_t readline (int fd, char **whole_buffer)
                         diff = ret;
 
                 whole_buffer_len += diff;
-
-                /*
-                 * Don't allow the buffer to grow without bound. If we
-                 * get to more than MAXIMUM_BUFFER_LENGTH close.
-                 */
-                if (whole_buffer_len > MAXIMUM_BUFFER_LENGTH) {
-                        ret = -ERANGE;
-                        goto CLEANUP;
-                }
 
                 line_ptr->data = (char *) safemalloc (diff);
                 if (!line_ptr->data) {

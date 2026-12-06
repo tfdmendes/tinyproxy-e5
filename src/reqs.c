@@ -273,6 +273,7 @@ static int strip_return_port (char *host)
 static int extract_url (const char *url, int default_port,
                         struct request_s *request)
 {
+        char host[HOSTNAME_LENGTH];
         const char *sep;
         char *p;
         int port;
@@ -284,9 +285,9 @@ static int extract_url (const char *url, int default_port,
         if (*sep != '\0') {
                 int len;
                 len = sep - url;
-                request->host = (char *) safemalloc (len + 1);
-                memcpy (request->host, url, len);
-                request->host[len] = '\0';
+                memcpy (host, url, len);
+                host[len] = '\0';
+                request->host = safestrdup (host);
                 if (*sep == '/') {
                         request->path = safestrdup (sep);
                 } else {
@@ -298,7 +299,8 @@ static int extract_url (const char *url, int default_port,
                         }
                 }
         } else {
-                request->host = safestrdup (url);
+                strcpy (host, url);
+                request->host = safestrdup (host);
                 request->path = safestrdup ("/");
         }
 

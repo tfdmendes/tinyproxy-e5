@@ -90,7 +90,7 @@ int basicauth_check (sblist *authlist, const char *authstring)
 
         for (i = 0; i < sblist_getsize(authlist); i++) {
                 entry = sblist_get (authlist, i);
-                if (entry && strcmp (authstring, *entry) == 0)
+                if (entry && strncmp (authstring, *entry, strlen (authstring)) == 0)
                         return 1;
         }
 	return 0;
